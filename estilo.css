@@ -1,0 +1,157 @@
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url("assets/fuentes/poppins-400-latin.woff2") format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url("assets/fuentes/poppins-600-latin.woff2") format("woff2")}
+@font-face{font-family:Poppins;font-weight:800;font-display:swap;src:url("assets/fuentes/poppins-800-latin.woff2") format("woff2")}
+
+:root{
+  /* Colores tomados de las placas de @awe.mkt */
+  --petroleo:#17374a;
+  --azul:#245f96;
+  --rojo:#d13220;
+  --rosa:#e88ca0;
+  --lila:#d1afd4;
+  --lila-claro:#ebd0ee;
+  --blanco:#fff;
+
+  --e1:.5rem;
+  --e2:1rem;
+  --e3:1.5rem;
+  --e4:2rem;
+  --e5:3rem;
+  --e6:4.5rem;
+  --margen:1.25rem;
+  --ola:3rem;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blanco);color:var(--petroleo);font:400 1.0625rem/1.6 Poppins,system-ui,sans-serif}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+img,svg{display:block}
+img{max-width:100%;height:auto}
+h1,h2,h3{font-weight:800;text-wrap:balance}
+h1{font-size:2.375rem;line-height:1.08;letter-spacing:-.025em}
+h2{font-size:2rem;line-height:1.12;letter-spacing:-.02em}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--petroleo);outline-offset:4px}
+
+.ancho{width:calc(100% - 2*var(--margen));max-width:75rem;margin-inline:auto}
+
+.boton{display:inline-block;padding:1rem 1.75rem;border-radius:2rem;background:var(--rojo);color:var(--blanco);font-weight:600;line-height:1.5;text-align:center;text-decoration:none}
+.boton:hover{background:var(--petroleo)}
+
+.ola{position:absolute;left:0;width:100%;height:var(--ola)}
+.ola--blanca{bottom:-1px;fill:var(--blanco)}
+.ola--azul{top:calc(1px - var(--ola));fill:var(--azul)}
+.ola--lila{top:calc(1px - var(--ola));fill:var(--lila-claro)}
+
+/* Portada */
+.portada{position:relative;background:var(--lila-claro);padding-bottom:calc(var(--ola) + var(--e3))}
+.cabecera{display:flex;align-items:center;gap:.75rem;padding-block:var(--e2)}
+.cabecera__nombre{font-weight:600}
+/* Recorte del logo dentro de la foto: 130 x 90 px del archivo en 84 x 58 px */
+.logo{position:relative;flex:none;width:84px;height:58px;overflow:hidden;border-radius:16px}
+.logo img{position:absolute;left:-307.5px;top:-477px;width:698px;height:auto;max-width:none;filter:brightness(1.16) contrast(1.1)}
+
+.portada__cuerpo{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--e4);padding-top:var(--e1)}
+.portada__texto p{margin-block:var(--e2) var(--e3)}
+.portada__foto{position:relative;overflow:hidden;border-radius:2rem}
+.portada__foto img{width:100%;aspect-ratio:1350/1000;object-fit:cover;object-position:50% 69.5%}
+.curva{position:absolute;height:auto}
+.curva--arriba{top:-1px;right:-1px;width:30%}
+.curva--abajo{bottom:-1px;left:-1px;width:26%;transform:rotate(180deg)}
+.curva__rosa{fill:var(--rosa)}
+.curva__azul{fill:var(--azul)}
+
+/* Servicios */
+.servicios{padding-block:var(--e5) calc(var(--e6) + var(--ola));overflow-x:clip}
+.franjas{display:grid;gap:var(--e2);margin-top:var(--e4)}
+.franja{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--e2);padding:var(--e4) var(--e3);border-radius:1.75rem 0 1.75rem 1.75rem;clip-path:polygon(0 0,calc(100% - 3rem) 0,100% 3rem,100% 100%,0 100%)}
+.franja h3{font-size:1.75rem;line-height:1.1;letter-spacing:-.02em;padding-right:var(--e4)}
+.franja li{font-weight:600;font-size:1.125rem}
+.franja--roja{background:var(--rojo);color:var(--blanco)}
+.franja--rosa{background:var(--rosa)}
+.franja--lila{background:var(--lila)}
+.franja--petroleo{background:var(--petroleo);color:var(--blanco)}
+
+/* Muestras */
+.muestras{position:relative;background:var(--azul);color:var(--blanco);padding-block:var(--e4) var(--e6)}
+.muestras :focus-visible{outline-color:var(--blanco)}
+.muestras__intro p{margin-top:var(--e2)}
+.placas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e2);margin-top:var(--e4)}
+.placas a{display:block;border-radius:1rem}
+.placas img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:1rem}
+
+.mw-galeria{border:0;padding:var(--e2);max-width:min(94vw,48rem);background:var(--petroleo);color:var(--blanco);border-radius:1.5rem}
+.mw-galeria::backdrop{background:rgb(23 55 74 / .86)}
+.mw-galeria img{max-width:100%;max-height:75dvh;margin-inline:auto;border-radius:.75rem}
+.mw-galeria button{display:block;margin:0 0 var(--e2) auto;min-height:44px;padding:.5rem 1.25rem;border:0;border-radius:1.5rem;background:var(--blanco);color:var(--petroleo);font:600 1rem/1.5 Poppins,system-ui,sans-serif;cursor:pointer}
+.mw-galeria button:focus-visible{outline-color:var(--rosa)}
+
+/* Proceso */
+.proceso{padding-block:var(--e6) calc(var(--e6) + var(--ola))}
+.proceso__cuerpo{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--e5)}
+.proceso figure img{width:100%;aspect-ratio:1080/780;object-fit:cover;object-position:50% 98%;border-radius:2rem}
+.proceso figcaption{margin-top:var(--e2);font-size:1rem}
+.pasos{position:relative;display:grid;gap:var(--e4);margin-top:var(--e4);padding-left:var(--e4)}
+.pasos::before{content:"";position:absolute;left:0;top:.25rem;bottom:.25rem;width:.625rem;border-radius:.5rem;background:linear-gradient(var(--rojo) 0 33.3%,var(--rosa) 33.3% 66.6%,var(--azul) 66.6%);transform-origin:top}
+.pasos h3{font-size:1.375rem;line-height:1.25;margin-bottom:var(--e1)}
+
+/* Cierre y pie */
+.cierre{position:relative;background:var(--lila-claro);padding-block:var(--e4) var(--e6)}
+.cierre__cuerpo{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--e3)}
+.cierre p{margin-bottom:var(--e3)}
+.pie{background:var(--petroleo);color:var(--blanco);padding-block:var(--e5)}
+.pie__cuerpo{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--e4)}
+.pie__nombre{font-weight:800;font-size:1.25rem;line-height:1.3}
+.pie dl{display:grid;gap:var(--e2)}
+.pie dt{color:var(--lila-claro);font-size:1rem}
+.pie dd{font-weight:600;overflow-wrap:anywhere}
+
+/* El texto de las franjas comparte el margen lateral de las demás secciones: el color sale hacia afuera. */
+@media (max-width:47.99rem){
+  .franja{margin-inline:calc(-1*var(--margen));padding-inline:var(--margen);border-radius:0}
+}
+
+@media (min-width:48rem){
+  :root{--margen:2.5rem;--ola:5rem;--e5:4rem;--e6:6.5rem}
+  .franja{margin-inline:calc(-1*var(--e4));padding-inline:var(--e4)}
+  h2{font-size:2.75rem}
+  .placas{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e3)}
+  .pie__cuerpo{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start}
+  .pie dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e3)}
+}
+
+@media (min-width:64rem){
+  body{font-size:1.125rem}
+  h1{font-size:clamp(3.25rem,4.6vw,4.25rem);line-height:1.02}
+  h2{font-size:3.25rem;line-height:1.06}
+  .cabecera{padding-block:var(--e3)}
+  .portada__cuerpo{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--e5);align-items:center;padding-top:var(--e2)}
+  .portada__texto p{margin-block:var(--e3) var(--e4)}
+
+  .servicios h2{max-width:14em}
+  .franjas{grid-auto-rows:1fr;margin-top:var(--e5)}
+  .franja{grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:var(--e4);align-items:center;padding:var(--e4) var(--e5) var(--e4) var(--e4)}
+  .franja h3{font-size:2.5rem;line-height:1.05;padding-right:0}
+
+  .muestras__intro{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--e3);align-items:end}
+  .muestras__intro p{margin:0}
+  .placas{gap:var(--e4);margin-top:var(--e5);padding-bottom:var(--e5)}
+  .placas a:nth-child(3n+2){position:relative;top:var(--e5)}
+
+  .proceso__cuerpo{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--e5);align-items:center}
+  .proceso h2{font-size:2.75rem}
+  .cierre__cuerpo{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--e5);align-items:center}
+}
+
+/* Las franjas entran de costado, como un carrusel. Las placas se acomodan como fichas. */
+@media (prefers-reduced-motion:no-preference){
+  .franja.mw-aparecio{animation:deslizar .6s cubic-bezier(.2,.8,.2,1)}
+  .placas .mw-aparecio{animation:acomodar .55s cubic-bezier(.2,.9,.3,1.1)}
+  .placas .mw-aparecio:nth-child(even){--giro:3deg}
+  .pasos.mw-aparecio::before{animation:completar 1.1s cubic-bezier(.4,0,.2,1)}
+  @keyframes deslizar{from{transform:translateX(18%)}}
+  @keyframes acomodar{from{transform:rotate(var(--giro,-3deg)) scale(.94)}}
+  @keyframes completar{from{transform:scaleY(0)}}
+}
